@@ -1,0 +1,311 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTCL FINCOM - Demo Portal</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f2f5f9;
+}
+
+.page{
+    display:none;
+    padding:30px;
+}
+
+.active{
+    display:block;
+}
+
+.card{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.12);
+}
+
+h1,h2{
+    text-align:center;
+    color:#003366;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+button{
+    background:#003366;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#0055aa;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table th, table td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:left;
+}
+
+table th{
+    background:#003366;
+    color:white;
+}
+
+.summary{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+.box{
+    background:#eef4ff;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.progress{
+    width:100%;
+    height:30px;
+}
+
+.notice{
+    background:#fff3cd;
+    padding:15px;
+    border-radius:8px;
+    border:1px solid #ffe69c;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+<div class="card">
+<h1>WELCOME TO HTCL FINCOM</h1>
+<p class="subtitle">APKI SAVING HAMARA BHAROSA</p>
+
+<label>Login ID</label>
+<input type="text" id="user">
+
+<label>Password</label>
+<input type="password" id="pass">
+
+<button onclick="login()">Submit</button>
+
+<p id="msg" style="color:red;"></p>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+<div class="card">
+<h2>Customer Details</h2>
+
+<table>
+<tr><td>Customer ID</td><td>Vardhan@69</td></tr>
+<tr><td>Customer No.</td><td>2910002525</td></tr>
+<tr><td>Opening Date</td><td>04/08/2022</td></tr>
+<tr><td>Mother's Name</td><td>Pushpa Sharma</td></tr>
+<tr><td>Father's Name</td><td>Rakesh Kumar Sharma</td></tr>
+<tr><td>Mobile Number</td><td>6261739862</td></tr>
+</table>
+
+<center>
+<button onclick="showPage('page3')">Confirm</button>
+</center>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+<div class="card">
+
+<h2>Savings Progress</h2>
+
+<div class="summary">
+<div class="box">
+<h3>Current Saving</h3>
+₹5,18,500
+</div>
+
+<div class="box">
+<h3>Target Amount</h3>
+₹7,50,000
+</div>
+
+<div class="box">
+<h3>Remaining Amount</h3>
+₹2,31,500
+</div>
+</div>
+
+<br>
+
+<progress class="progress" value="518500" max="750000"></progress>
+
+<p style="text-align:center;">
+Progress: 69.13%
+</p>
+
+<center>
+<button onclick="showPage('page4')">Details</button>
+</center>
+
+</div>
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="page4">
+<div class="card">
+
+<h2>Deposit History (Demo Data)</h2>
+
+<table>
+<tr>
+<th>Date</th>
+<th>Description</th>
+<th>Deposit</th>
+</tr>
+
+<tr><td>04/08/2022</td><td>IRC00025856963/TRANS0001705</td><td>₹1,000</td></tr>
+<tr><td>08/08/2022</td><td>IRC00025856963/TRANS0001705</td><td>₹1,200</td></tr>
+<tr><td>12/08/2022</td><td>IRC00025856963/TRANS0001705</td><td>₹1,500</td></tr>
+<tr><td>16/08/2022</td><td>IRC00025856963/TRANS0001705</td><td>₹1,700</td></tr>
+<tr><td>20/08/2022</td><td>IRC00025856963/TRANS0001705</td><td>₹2,100</td></tr>
+
+<tr><td>27/02/2025</td><td>IRC00025856963/TRANS0001705</td><td>₹15,000</td></tr>
+<tr><td>05/03/2025</td><td>IRC00025856963/TRANS0001705</td><td>₹12,000</td></tr>
+<tr><td>10/03/2025</td><td>IRC00025856963/TRANS0001705</td><td>₹17,000</td></tr>
+<tr><td>18/03/2025</td><td>IRC00025856963/TRANS0001705</td><td>₹9,000</td></tr>
+<tr><td>25/03/2025</td><td>IRC00025856963/TRANS0001705</td><td>₹24,000</td></tr>
+
+<tr><td colspan="2"><b>Total Deposited (Demo)</b></td><td><b>₹5,18,500</b></td></tr>
+</table>
+
+<center>
+<button onclick="showPage('page5')">Next</button>
+</center>
+
+</div>
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page" id="page5">
+<div class="card">
+
+<h2>Withdrawal Status</h2>
+
+<div class="notice">
+<b>Status:</b> Withdrawal Not Available
+<br><br>
+Target Amount: ₹7,50,000
+<br>
+Current Amount: ₹5,18,500
+<br>
+Remaining Amount: ₹2,31,500
+<br><br>
+Withdrawal facility becomes available only after the target amount is achieved.
+</div>
+
+<center>
+<button disabled>Withdraw Amount</button>
+<br><br>
+<button onclick="showPage('page6')">Final Summary</button>
+</center>
+
+</div>
+</div>
+
+<!-- PAGE 6 -->
+
+<div class="page" id="page6">
+<div class="card">
+
+<h2>Account Summary</h2>
+
+<table>
+<tr><td>Customer ID</td><td>Vardhan@69</td></tr>
+<tr><td>Customer Number</td><td>2910002525</td></tr>
+<tr><td>Total Deposited</td><td>₹5,18,500</td></tr>
+<tr><td>Target Amount</td><td>₹7,50,000</td></tr>
+<tr><td>Remaining Amount</td><td>₹2,31,500</td></tr>
+<tr><td>Account Status</td><td>Active</td></tr>
+<tr><td>Withdrawal Status</td><td>Locked</td></tr>
+</table>
+
+<h3 style="text-align:center;color:green;">
+Thank You For Using HTCL FINCOM
+</h3>
+
+</div>
+</div>
+
+<script>
+
+function login(){
+
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u==="Vardhan@96" && p==="Alivardhu@69"){
+showPage("page2");
+}
+else{
+document.getElementById("msg").innerHTML=
+"Invalid Login ID or Password";
+}
+
+}
+
+function showPage(id){
+
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>
+```
